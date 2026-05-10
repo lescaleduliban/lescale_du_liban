@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>L'Escale du Liban — Restaurant Libanais · Paris 4ème · Le Marais</title>
+<meta name="description" content="Restaurant libanais authentique au cœur du Marais depuis 25 ans. Mezzés, grillades, cuisine généreuse. Note 8,9/10 sur TheFork. Ouvert 7j/7 à partir de midi. 1 rue Ferdinand Duval, 75004 Paris."/>
+<meta property="og:type" content="restaurant"/>
+<meta property="og:title" content="L'Escale du Liban — Restaurant Libanais Paris 4ème"/>
+<meta property="og:description" content="Cuisine libanaise authentique au cœur du Marais. 8,9/10 sur TheFork · 225 avis vérifiés. Ouvert tous les jours à partir de midi."/>
+<meta property="og:image" content="images/l%20escal%20au%20liban_hero.jpg"/>
+<meta property="og:url" content="https://lescaleduliban.fr"/>
+<meta property="og:locale" content="fr_FR"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23162038'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='40' fill='%23c4956a'%3E%CE%B5%3C/text%3E%3C/svg%3E"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson@3/dist/topojson.min.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"L'Escale du Liban","address":{"@type":"PostalAddress","streetAddress":"1 rue Ferdinand Duval","addressLocality":"Paris","postalCode":"75004","addressCountry":"FR"},"telephone":"+33142745570","servesCuisine":"Lebanese","openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"12:00","closes":"22:30"},"priceRange":"€€","aggregateRating":{"@type":"AggregateRating","ratingValue":"8.9","bestRating":"10","reviewCount":"225"}}</script>
+<noscript><style>#loader{display:none!important}body{cursor:auto!important}.hero-label,.hero-sub,.hero-open,.hero-btns,.hero-scroll-cue{opacity:1!important;transform:none!important}.hero-title .char{transform:none!important;opacity:1!important}</style></noscript>
+<style>
+:root{
+  --ink:#0b1220;--navy:#162038;--navy-m:#1c2a46;--navy-l:#243358;
+  --gold:#c4956a;--gold-l:#d9ae85;--gold-d:#a07448;
+  --cream:#f4efe6;--muted:rgba(244,239,230,.55);
+  --border:rgba(196,149,106,.18);--card:rgba(255,255,255,.04);
+  --ease:cubic-bezier(.4,0,.2,1);--t:.35s;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Jost',sans-serif;background:var(--ink);color:var(--cream);overflow-x:hidden;cursor:none}
+::selection{background:var(--gold);color:var(--navy)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;object-fit:cover}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--ink)}
+::-webkit-scrollbar-thumb{background:var(--gold-d);border-radius:2px}
+
+/* ── SCROLL PROGRESS ── */
+#sp{position:fixed;top:0;left:0;z-index:9001;height:2px;width:0;background:linear-gradient(90deg,var(--gold-d),var(--gold),var(--gold-l));transition:width .1s linear;pointer-events:none}
+
+/* ── CURSOR ── */
+.cursor{position:fixed;pointer-events:none;z-index:9000;mix-blend-mode:difference}
+.cur-dot{width:8px;height:8px;background:var(--cream);border-radius:50%;transform:translate(-50%,-50%)}
+.cur-ring{width:36px;height:36px;border:1px solid rgba(244,239,230,.5);border-radius:50%;transform:translate(-50%,-50%);transition:width .25s,height .25s,border-color .25s}
+body:has(a:hover) .cur-ring,body:has(button:hover) .cur-ring{width:56px;height:56px;border-color:var(--gold)}
+@media(hover:none){.cursor{display:none}body{cursor:auto}}
+
+/* ── LOADER ── */
+#loader{position:fixed;inset:0;z-index:8000;background:var(--ink);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1.5rem}
+.loader-logo{font-family:'Cormorant Garamond',serif;font-size:5rem;font-style:italic;color:var(--gold);opacity:0;transform:translateY(20px)}
+.loader-bar-wrap{width:180px;height:1px;background:rgba(196,149,106,.2)}
+.loader-bar{height:100%;width:0;background:var(--gold)}
+.loader-txt{font-size:.6rem;letter-spacing:.4em;text-transform:uppercase;color:var(--muted)}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.4rem 2.5rem;display:flex;align-items:center;justify-content:space-between;transition:background var(--t),padding var(--t)}
+nav.scrolled{background:rgba(11,18,32,.96);backdrop-filter:blur(16px);padding:.9rem 2.5rem;box-shadow:0 1px 40px rgba(0,0,0,.5)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:300;letter-spacing:.08em}
+.nav-logo em{color:var(--gold);font-style:italic}
+.nav-links{display:flex;gap:2.2rem;list-style:none;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
+.nav-links a{color:var(--muted);transition:color var(--t);position:relative;padding-bottom:3px}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;right:100%;height:1px;background:var(--gold);transition:right var(--t)}
+.nav-links a:hover,.nav-links a.active{color:var(--cream)}
+.nav-links a.active::after,.nav-links a:hover::after{right:0}
+.nav-cta{border:1px solid var(--gold)!important;color:var(--gold)!important;padding:.45rem 1.1rem;border-radius:2px;font-size:.68rem!important;transition:background var(--t),color var(--t)!important}
+.nav-cta:hover{background:var(--gold)!important;color:var(--ink)!important}
+.nav-cta::after{display:none!important}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:4px;cursor:pointer}
+.burger span{display:block;width:22px;height:1.5px;background:var(--cream);transition:transform var(--t),opacity var(--t)}
+.burger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.mob-nav{display:none;position:fixed;inset:0;z-index:999;background:rgba(11,18,32,.98);backdrop-filter:blur(20px);flex-direction:column;align-items:center;justify-content:center;gap:2.8rem}
+.mob-nav.open{display:flex}
+.mob-nav a{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:300;color:var(--cream);transition:color var(--t)}
+.mob-nav a:hover{color:var(--gold)}
+.mob-cta{border:1px solid var(--gold)!important;padding:.7rem 2.2rem;color:var(--gold)!important;font-size:.8rem!important;font-family:'Jost',sans-serif!important;letter-spacing:.2em;text-transform:uppercase}
+
+/* ── HERO ── */
+#hero{height:100vh;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hero-bg{position:absolute;inset:-5%;background:url('images/l%20escal%20au%20liban_hero.jpg') center/cover no-repeat;will-change:transform}
+.hero-ov{position:absolute;inset:0;background:linear-gradient(160deg,rgba(11,18,32,.78) 0%,rgba(11,18,32,.55) 50%,rgba(11,18,32,.9) 100%)}
+.hero-grain{position:absolute;inset:0;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px 200px;pointer-events:none}
+.hero-body{position:relative;z-index:2;text-align:center;padding:0 1.5rem}
+.hero-label{font-size:.62rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin-bottom:1.4rem;opacity:0}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(3.5rem,9vw,7rem);font-weight:300;line-height:1;color:var(--cream);overflow:hidden}
+.hero-title .word{display:inline-block;overflow:hidden;vertical-align:bottom}
+.hero-title .char{display:inline-block;transform:translateY(110%);opacity:0}
+.hero-title em{color:var(--gold);font-style:italic}
+.hero-sub{font-size:clamp(.7rem,1.8vw,.85rem);letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-top:1.2rem;opacity:0}
+.hero-open{display:inline-flex;align-items:center;gap:.6rem;margin-top:1rem;padding:.4rem 1rem;border:1px solid rgba(196,149,106,.4);border-radius:20px;font-size:.65rem;color:var(--gold);letter-spacing:.12em;opacity:0}
+.hero-open .dot{width:6px;height:6px;background:#5cb85c;border-radius:50%;animation:pls 2s infinite}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2rem;opacity:0}
+.hero-scroll-cue{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;opacity:0}
+.hero-scroll-cue span{font-size:.55rem;letter-spacing:.35em;text-transform:uppercase;color:var(--muted)}
+.scroll-line{width:1px;height:38px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrlpls 2s infinite}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.8rem;font-family:'Jost',sans-serif;font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;border-radius:2px;transition:all var(--t);cursor:none;border:none}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-gold:hover{background:var(--gold-l);transform:translateY(-2px);box-shadow:0 8px 32px rgba(196,149,106,.3)}
+.btn-outline{background:transparent;color:var(--cream);border:1px solid rgba(244,239,230,.3)!important}
+.btn-outline:hover{border-color:var(--gold)!important;color:var(--gold);transform:translateY(-2px)}
+
+/* ── MARQUEE ── */
+#marquee{background:var(--ink);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:.85rem 0;overflow:hidden;white-space:nowrap}
+.marquee-track{display:inline-flex;gap:3rem;animation:marquee 30s linear infinite}
+.marquee-item{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-style:italic;color:var(--muted);display:inline-flex;align-items:center;gap:1.5rem}
+.marquee-item::after{content:'✦';color:var(--gold);font-style:normal;font-size:.7rem}
+
+/* ── SECTION COMMONS ── */
+.s-label{font-size:.62rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.s-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.4rem);font-weight:300;line-height:1.1;margin-top:.4rem}
+.s-title em{color:var(--gold);font-style:italic}
+.divider{width:48px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:1rem 0}
+.container{max-width:1200px;margin:0 auto;padding:0 2rem}
+section{padding:7rem 0}
+
+/* ── SIGNATURE EDITORIAL SPLIT ── */
+#signature{background:var(--navy-m);overflow:hidden}
+.sig-grid{display:grid;grid-template-columns:52fr 48fr;min-height:100vh}
+.sig-visual{position:relative;overflow:hidden}
+.sig-visual-img{width:100%;height:100%;object-fit:cover;display:block;will-change:transform;transform-origin:center top}
+/* Accent: small photo overlapping from visual into text side */
+.sig-accent{position:absolute;bottom:3.5rem;right:-3.5rem;width:210px;height:270px;z-index:3;border:7px solid var(--navy-m);box-shadow:0 20px 60px rgba(0,0,0,.5);overflow:hidden;border-radius:2px}
+.sig-accent img{width:100%;height:100%;object-fit:cover;display:block}
+/* Gold vertical divider */
+.sig-visual::after{content:'';position:absolute;top:10%;right:0;bottom:10%;width:1px;background:linear-gradient(to bottom,transparent,var(--border),transparent)}
+.sig-text{padding:7rem 5rem 7rem 6rem;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}
+.sig-text-p{color:var(--muted);line-height:1.9;font-size:.95rem;margin-top:1.2rem}
+.sig-text-p strong{color:var(--gold);font-weight:400}
+.sig-thumb{margin:1.8rem 0;border-radius:3px;overflow:hidden;height:190px;border:1px solid var(--border);flex-shrink:0}
+.sig-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+.sig-thumb:hover img{transform:scale(1.04)}
+.sig-stats{display:flex;gap:2.5rem;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border)}
+.sig-stat-n{font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--gold);line-height:1}
+.sig-stat-l{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:.2rem}
+
+/* ── VOYAGE / GLOBE ── */
+#voyage{background:var(--ink);overflow:hidden}
+.voyage-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.voyage-text p{color:var(--muted);font-size:.93rem;line-height:1.9;margin-top:1.2rem}
+.voyage-text strong{color:var(--gold);font-weight:400}
+.globe-wrap{position:relative;height:500px;background:radial-gradient(ellipse at 60% 50%,rgba(20,50,140,.22) 0%,transparent 70%);border-radius:4px}
+#gc{width:100%;height:100%;display:block;cursor:grab}
+#gc:active{cursor:grabbing}
+.g-lbl{position:absolute;display:flex;align-items:center;gap:.5rem;pointer-events:none}
+.g-lbl .gd{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);animation:pls 2s infinite}
+.g-lbl span{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+/* Labels positioned dynamically by JS */
+#gLb,#gLp{display:none;transform:translate(-50%,-50%)}
+
+/* ── HORIZONTAL SCROLL ── */
+#showcase{overflow:hidden}
+.showcase-intro{text-align:center;margin-bottom:4rem}
+.h-wrap{overflow:hidden;position:relative}
+.h-track{display:flex;gap:2px;width:max-content}
+.h-card{width:min(440px,85vw);height:580px;flex-shrink:0;position:relative;overflow:hidden;border-radius:4px;transition:box-shadow var(--t)}
+.h-card:hover{box-shadow:0 0 0 2px var(--gold)}
+.h-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.h-card:hover img{transform:scale(1.04)}
+.h-card-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(11,18,32,.92) 0%,transparent 55%);display:flex;flex-direction:column;justify-content:flex-end;padding:2rem}
+.h-card-cat{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem}
+.h-card-name{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300;line-height:1.1;color:var(--cream)}
+.h-card-desc{font-size:.75rem;color:rgba(244,239,230,.6);margin-top:.4rem;line-height:1.6}
+.h-card-price{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold);margin-top:.8rem}
+.h-progress{display:flex;gap:.4rem;justify-content:center;margin-top:1.5rem;padding-bottom:4rem}
+.h-pip{width:24px;height:2px;background:var(--border);border-radius:1px;transition:background .3s,width .3s}
+.h-pip.act{background:var(--gold);width:40px}
+/* Mobile: native scroll */
+@media(max-width:900px){
+  .h-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory}
+  .h-track{width:auto;gap:12px;padding:0 1.5rem}
+  .h-card{scroll-snap-align:start;flex-shrink:0;width:min(400px,85vw);height:520px}
+  #showcase{overflow:visible;padding-bottom:0!important}
+  .h-progress{display:none}
+}
+
+/* ── FULL MENU ── */
+#menu{background:var(--navy-m)}
+.menu-header{text-align:center;margin-bottom:3rem}
+.mtabs{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:3rem;position:relative}
+.mtab{background:transparent;border:1px solid var(--border);color:var(--muted);padding:.55rem 1.2rem;font-family:'Jost',sans-serif;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;border-radius:2px;cursor:none;transition:all var(--t)}
+.mtab:hover{border-color:var(--gold);color:var(--gold)}
+.mtab.act{background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:500}
+.mpanel{display:none}.mpanel.act{display:block}
+.mcat{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--gold);font-style:italic;border-bottom:1px solid var(--border);padding-bottom:.6rem;margin-bottom:1.2rem}
+.mcat-sub{font-size:.65rem;color:var(--muted);letter-spacing:.15em;text-transform:uppercase;margin-bottom:1.2rem}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:4px;overflow:hidden;margin-bottom:2rem}
+.bento-item{background:var(--navy);padding:1.1rem 1.3rem;display:flex;justify-content:space-between;align-items:flex-start;gap:.8rem;transition:background var(--t)}
+.bento-item:hover{background:var(--navy-l)}
+.bento-item.wide{grid-column:span 2;flex-direction:column;gap:0;padding:0;overflow:hidden}
+.bento-item.wide img{width:100%;height:160px;object-fit:cover}
+.bento-item.wide .bento-body{padding:.9rem 1.2rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.bento-name{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--cream);line-height:1.2}
+.bento-desc{font-size:.7rem;color:var(--muted);margin-top:.2rem;line-height:1.5}
+.bento-price{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--gold);white-space:nowrap;flex-shrink:0}
+.drinks-2{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.dg h4{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--gold);font-style:italic;border-bottom:1px solid var(--border);padding-bottom:.5rem;margin-bottom:.8rem}
+.dlist{list-style:none;display:flex;flex-direction:column;gap:.45rem}
+.dlist li{display:flex;justify-content:space-between;font-size:.84rem;color:var(--muted);padding-bottom:.45rem;border-bottom:1px solid rgba(196,149,106,.05)}
+.dlist li .dn{color:var(--cream)}
+.dlist li .dp{color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:.98rem}
+
+/* ── FORMULES ── */
+#formules{background:var(--ink);position:relative;overflow:hidden}
+.formules-bg{position:absolute;inset:0;background:url('images/l%20escal%20au%20liban_compo%203.jpg') center/cover no-repeat;opacity:.08}
+.formule-day{text-align:center;margin-bottom:3rem;background:rgba(196,149,106,.08);border:1px solid var(--border);border-radius:4px;padding:2rem;max-width:400px;margin-left:auto;margin-right:auto}
+.fd-title{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--gold);font-style:italic}
+.fd-price{font-family:'Cormorant Garamond',serif;font-size:3rem;color:var(--cream);line-height:1;margin:.3rem 0}
+.fd-desc{color:var(--muted);font-size:.8rem}
+.mezze-switch{display:flex;justify-content:center;gap:.5rem;margin-bottom:2rem}
+.mzbt{background:transparent;border:1px solid var(--border);color:var(--muted);padding:.5rem 1.2rem;font-family:'Jost',sans-serif;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;border-radius:2px;cursor:none;transition:all var(--t)}
+.mzbt.act{background:var(--navy-l);border-color:var(--gold);color:var(--gold)}
+.mzpanel{display:none}.mzpanel.act{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.2rem}
+.mzcard{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:1.8rem 1.5rem;text-align:center;transition:all var(--t);position:relative;overflow:hidden}
+.mzcard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);transition:transform var(--t)}
+.mzcard:hover::before{transform:scaleX(1)}
+.mzcard:hover{background:rgba(196,149,106,.06);border-color:rgba(196,149,106,.35);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.mz-for{font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem}
+.mz-ppl{font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--cream);line-height:1}
+.mz-price{font-family:'Cormorant Garamond',serif;font-size:2.8rem;color:var(--gold);line-height:1;margin:.4rem 0}
+.mz-inc{font-size:.7rem;color:var(--muted);line-height:1.6}
+
+/* ── REVIEWS ── */
+#reviews{background:var(--navy-m)}
+.avis-top{display:flex;align-items:center;justify-content:center;gap:4rem;flex-wrap:wrap;margin-bottom:3rem;padding:2.5rem;background:var(--card);border:1px solid var(--border);border-radius:6px}
+.avis-main{text-align:center}
+.avis-badge{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);border:1px solid var(--border);padding:.3rem .8rem;border-radius:20px;margin-bottom:.8rem;display:inline-block}
+.avis-num{font-family:'Cormorant Garamond',serif;font-size:5.5rem;color:var(--cream);line-height:1}
+.avis-num span{font-size:2rem;color:var(--muted)}
+.avis-word{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--gold);font-style:italic}
+.avis-count{font-size:.7rem;color:var(--muted);letter-spacing:.1em;margin-top:.2rem}
+.avis-star{color:var(--gold);font-size:1.3rem;margin-bottom:.2rem}
+.avis-bars{display:flex;flex-direction:column;gap:1rem;min-width:240px}
+.abar-row{display:flex;align-items:center;gap:1rem}
+.abar-lbl{font-size:.75rem;color:var(--muted);width:65px;flex-shrink:0}
+.abar-track{flex:1;height:3px;background:rgba(255,255,255,.07);border-radius:2px;overflow:hidden}
+.abar-fill{height:100%;background:var(--gold);border-radius:2px;width:0}
+.abar-val{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--gold);width:30px;text-align:right;flex-shrink:0}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.2rem}
+.rcard{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:1.5rem;transition:border-color var(--t),transform var(--t)}
+.rcard:hover{border-color:rgba(196,149,106,.4);transform:translateY(-3px)}
+.rcard-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.rcard-info{display:flex;align-items:center;gap:.8rem}
+.ravatar{width:36px;height:36px;background:var(--navy-l);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--gold)}
+.rname{font-size:.85rem;color:var(--cream);font-weight:500}
+.rdate{font-size:.68rem;color:var(--muted);margin-top:.1rem}
+.rscore{display:flex;align-items:center;gap:.3rem}
+.rsnum{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--gold)}
+.rsstar{color:var(--gold);font-size:.8rem}
+.rtext{font-size:.83rem;color:var(--muted);line-height:1.75;font-style:italic}
+.rtext::before{content:'❝ ';color:var(--gold);font-style:normal}
+
+/* ── DELIVERY ── */
+#delivery{background:var(--ink);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.delivery-inner{display:flex;align-items:center;justify-content:center;gap:2rem;flex-wrap:wrap;padding:2rem 0}
+.dlabel{font-size:.65rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.dsep{width:1px;height:26px;background:var(--border)}
+.dbtn{display:inline-flex;align-items:center;gap:.6rem;padding:.65rem 1.6rem;border-radius:6px;font-size:.78rem;font-weight:500;letter-spacing:.04em;transition:all var(--t);cursor:none;border:none}
+.dbtn-ue{background:#000;color:#06C167;border:1px solid rgba(6,193,103,.3)}
+.dbtn-ue:hover{border-color:#06C167;transform:translateY(-2px);box-shadow:0 6px 20px rgba(6,193,103,.2)}
+.dbtn-dl{background:#00CCBC;color:#fff}
+.dbtn-dl:hover{background:#00b8a9;transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,204,188,.3)}
+
+/* ── RESERVATION ── */
+#reservation{background:var(--navy)}
+.resa-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.resa-info p{color:var(--muted);line-height:1.85;margin-bottom:1.6rem;font-size:.92rem}
+.cblock{display:flex;flex-direction:column;gap:1.1rem}
+.citem{display:flex;align-items:flex-start;gap:1rem}
+.cicon{width:36px;height:36px;min-width:36px;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.ctxt strong{font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-weight:500;display:block;margin-bottom:.1rem}
+.ctxt span,.ctxt a{color:var(--cream);font-size:.9rem;transition:color var(--t)}
+.ctxt a:hover{color:var(--gold)}
+.hours-box{margin-top:1.5rem;background:var(--card);border:1px solid var(--border);border-radius:4px;padding:1.2rem 1.4rem}
+.hbox-title{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem}
+.hrow{display:flex;justify-content:space-between;font-size:.82rem;padding:.3rem 0;border-bottom:1px solid rgba(196,149,106,.06);color:var(--muted)}
+.hrow:last-child{border-bottom:none}
+.hrow .ht{color:var(--cream)}
+.map-box{margin-top:1.5rem;border-radius:4px;overflow:hidden;border:1px solid var(--border)}
+.map-box iframe{width:100%;height:200px;display:block;filter:grayscale(20%)}
+.rform{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:2.2rem}
+.rform h3{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:300;margin-bottom:.2rem}
+.rform-sub{font-size:.75rem;color:var(--muted);margin-bottom:1.8rem}
+.fgroup{margin-bottom:1rem}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label{display:block;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.32rem;font-weight:500}
+input,select,textarea{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:2px;padding:.68rem .9rem;color:var(--cream);font-family:'Jost',sans-serif;font-size:.87rem;outline:none;transition:border-color var(--t),background var(--t);-webkit-appearance:none}
+input::placeholder,textarea::placeholder{color:rgba(244,239,230,.22)}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);background:rgba(196,149,106,.04)}
+select option{background:var(--navy-m);color:var(--cream)}
+textarea{min-height:88px;resize:vertical}
+.fsubmit{width:100%;margin-top:1.2rem;padding:.95rem;background:var(--gold);border:none;border-radius:2px;color:var(--ink);font-family:'Jost',sans-serif;font-size:.72rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;cursor:none;transition:all var(--t)}
+.fsubmit:hover{background:var(--gold-l);transform:translateY(-2px);box-shadow:0 8px 30px rgba(196,149,106,.3)}
+.fnote{font-size:.65rem;color:var(--muted);text-align:center;margin-top:.8rem}
+.fsuccess{display:none;text-align:center;padding:3rem 1rem}
+.fsuccess h4{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--gold);font-style:italic;margin:.8rem 0 .5rem}
+.fsuccess p{color:var(--muted);font-size:.83rem;line-height:1.7}
+
+/* ── FOOTER ── */
+footer{background:#07101c;padding:4rem 0 2rem;border-top:1px solid var(--border)}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;padding-bottom:2.5rem;border-bottom:1px solid var(--border);margin-bottom:1.8rem}
+.flogo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:300;margin-bottom:.2rem}
+.flogo em{color:var(--gold);font-style:italic}
+.ftagline{font-size:.7rem;color:var(--muted);letter-spacing:.12em;font-style:italic;margin-bottom:1rem}
+.fbrand p{font-size:.82rem;color:var(--muted);line-height:1.85;max-width:260px}
+.fhead{font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:1.1rem}
+.flinks{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.flinks a{font-size:.82rem;color:var(--muted);transition:color var(--t)}
+.flinks a:hover{color:var(--gold)}
+.fbot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-size:.68rem;color:rgba(244,239,230,.28)}
+
+/* ── LIGHTBOX ── */
+.lb-overlay{display:none;position:fixed;inset:0;z-index:5000;background:rgba(7,16,28,.97);backdrop-filter:blur(8px);align-items:center;justify-content:center;opacity:0}
+.lb-overlay.open{display:flex}
+.lb-img{max-width:88vw;max-height:82vh;object-fit:contain;border-radius:3px;box-shadow:0 20px 80px rgba(0,0,0,.6);transform:scale(.96)}
+.lb-close{position:absolute;top:1.5rem;right:1.8rem;background:none;border:1px solid rgba(244,239,230,.2);color:var(--cream);font-size:1.1rem;width:38px;height:38px;border-radius:50%;cursor:none;display:flex;align-items:center;justify-content:center;transition:all var(--t)}
+.lb-close:hover{background:rgba(255,255,255,.1);border-color:var(--gold)}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(22,32,56,.8);border:1px solid var(--border);color:var(--gold);font-size:1.2rem;width:44px;height:44px;border-radius:50%;cursor:none;display:flex;align-items:center;justify-content:center;transition:all var(--t)}
+.lb-nav:hover{background:var(--gold);color:var(--ink)}
+.lb-prev{left:1.5rem}.lb-next{right:1.5rem}
+.lb-cap{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);font-family:'Cormorant Garamond',serif;font-size:1rem;font-style:italic;color:var(--gold);white-space:nowrap}
+.lb-cnt{position:absolute;top:1.8rem;left:50%;transform:translateX(-50%);font-size:.65rem;letter-spacing:.2em;color:var(--muted)}
+
+/* ── MISC ── */
+.mob-call{display:none;position:fixed;bottom:1.4rem;left:50%;transform:translateX(-50%);z-index:490;background:var(--gold);color:var(--ink);font-family:'Jost',sans-serif;font-size:.75rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;padding:.85rem 2rem;border-radius:30px;box-shadow:0 6px 24px rgba(0,0,0,.35);gap:.5rem;align-items:center;white-space:nowrap}
+.bktop{position:fixed;bottom:2rem;right:2rem;z-index:500;width:40px;height:40px;background:var(--gold);border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink);font-size:1rem;cursor:none;opacity:0;pointer-events:none;transition:all var(--t);box-shadow:0 4px 20px rgba(0,0,0,.3)}
+.bktop.vis{opacity:1;pointer-events:auto}
+.bktop:hover{background:var(--gold-l);transform:translateY(-3px)}
+
+/* ── ANIMATIONS ── */
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes pls{0%,100%{box-shadow:0 0 0 0 rgba(92,184,92,.4)}50%{box-shadow:0 0 0 5px rgba(92,184,92,0)}}
+@keyframes scrlpls{0%,100%{opacity:.4}50%{opacity:1}}
+
+/* ── PREFERS REDUCED MOTION ── */
+@media(prefers-reduced-motion:reduce){
+  .marquee-track{animation:none!important}
+  .scroll-line,.hero-open .dot{animation:none!important}
+  *{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .voyage-grid,.resa-grid{grid-template-columns:1fr;gap:3rem}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .globe-wrap{height:360px}
+  .sig-grid{grid-template-columns:1fr}
+  .sig-visual{min-height:60vw;max-height:480px}
+  .sig-accent{display:none}
+  .sig-text{padding:4rem 2rem}
+  .sig-visual::after{display:none}
+  .drinks-2{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+  .nav-links{display:none}.burger{display:flex}
+  section{padding:4.5rem 0}
+  .mob-call{display:flex}
+  .bktop{bottom:5.5rem}
+  body{padding-bottom:5rem}
+  .bento{grid-template-columns:1fr 1fr}
+  .bento-item.wide{grid-column:span 2}
+  .sig-thumb{display:none}
+  .dsep{display:none}
+  .fgrid{grid-template-columns:1fr;gap:2rem}
+  .frow{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .bento{grid-template-columns:1fr}
+  .bento-item.wide{grid-column:span 1}
+  .reviews-grid,.mzpanel.act{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<!-- SCROLL PROGRESS -->
+<div id="sp"></div>
+
+<!-- CURSOR -->
+<div class="cursor" id="cur"><div class="cur-dot" id="curDot"></div></div>
+<div class="cursor" id="curR"><div class="cur-ring" id="curRing"></div></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo" id="loaderLogo">ε</div>
+  <div class="loader-bar-wrap"><div class="loader-bar" id="loaderBar"></div></div>
+  <div class="loader-txt">L'Escale du Liban</div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">L'<em>Escale</em> du Liban</a>
+  <ul class="nav-links">
+    <li><a href="#signature">Histoire</a></li>
+    <li><a href="#showcase">Carte</a></li>
+    <li><a href="#formules">Formules</a></li>
+    <li><a href="#reviews">Avis</a></li>
+    <li><a href="#reservation" class="nav-cta">Réserver</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob-nav" id="mobNav" role="dialog" aria-label="Navigation mobile">
+  <a href="#signature">Notre histoire</a>
+  <a href="#showcase">La carte</a>
+  <a href="#formules">Formules</a>
+  <a href="#reviews">Avis</a>
+  <a href="#reservation" class="mob-cta">Réserver une table</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-ov"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-body">
+    <p class="hero-label">Restaurant Libanais · Paris 4ème · Le Marais</p>
+    <h1 class="hero-title" id="heroTitle">
+      <span class="word">L'<em>Escale</em></span>
+      <br>
+      <span class="word">du Liban</span>
+    </h1>
+    <p class="hero-sub">Un voyage au Liban en plein cœur de Paris</p>
+    <div class="hero-open"><span class="dot"></span>Ouvert tous les jours · Midi en service continu</div>
+    <div class="hero-btns">
+      <a href="#showcase" class="btn btn-gold">Découvrir la carte</a>
+      <a href="#reservation" class="btn btn-outline">Réserver une table</a>
+    </div>
+  </div>
+  <div class="hero-scroll-cue"><span>Défiler</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- MARQUEE -->
+<div id="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">Taboulé</span><span class="marquee-item">Hommos</span><span class="marquee-item">Moutabal</span><span class="marquee-item">Falafel</span><span class="marquee-item">Kebbé</span><span class="marquee-item">Kafta</span><span class="marquee-item">Taouk</span><span class="marquee-item">Baklawa</span><span class="marquee-item">Chawarma</span><span class="marquee-item">Rakakat</span><span class="marquee-item">Mouhalabieh</span><span class="marquee-item">Salade du moine</span><span class="marquee-item">Feuilles de vigne</span><span class="marquee-item">Namourah</span><span class="marquee-item">Taboulé</span><span class="marquee-item">Hommos</span><span class="marquee-item">Moutabal</span><span class="marquee-item">Falafel</span><span class="marquee-item">Kebbé</span><span class="marquee-item">Kafta</span><span class="marquee-item">Taouk</span><span class="marquee-item">Baklawa</span><span class="marquee-item">Chawarma</span><span class="marquee-item">Rakakat</span><span class="marquee-item">Mouhalabieh</span><span class="marquee-item">Salade du moine</span><span class="marquee-item">Feuilles de vigne</span><span class="marquee-item">Namourah</span>
+  </div>
+</div>
+
+<!-- SIGNATURE — editorial split -->
+<section id="signature" style="padding:0">
+  <div class="sig-grid">
+    <!-- Left: full-height photo -->
+    <div class="sig-visual">
+      <img src="images/l%20escal%20au%20liban_compo%201.jpg" alt="Cuisine libanaise" class="sig-visual-img" id="sigMainImg" loading="eager"/>
+    </div>
+    <!-- Right: text only -->
+    <div class="sig-text">
+      <p class="s-label" id="sigLabel">Notre histoire</p>
+      <h2 class="s-title" id="sigTitle">Une <em>escale</em><br>au cœur du Marais</h2>
+      <div class="divider"></div>
+      <p class="sig-text-p">Depuis plus de vingt-cinq ans, <strong>L'Escale du Liban</strong> perpétue les traditions culinaires libanaises avec authenticité et générosité au cœur du Marais parisien.</p>
+      <p class="sig-text-p">Chaque plat est une invitation — un voyage entre les rives de la Méditerranée et le cœur de Paris, avec <strong>zaatar, sumac, fleur d'oranger</strong> et les épices du chef.</p>
+      <div class="sig-stats">
+        <div><div class="sig-stat-n" data-count="25" data-suffix="+">25+</div><div class="sig-stat-l">Ans de passion</div></div>
+        <div><div class="sig-stat-n" data-count="30" data-suffix="+">30+</div><div class="sig-stat-l">Hors d'œuvres</div></div>
+        <div><div class="sig-stat-n" data-count="8.9" data-suffix="">8,9</div><div class="sig-stat-l">Note TheFork</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VOYAGE GLOBE -->
+<section id="voyage">
+  <div class="container">
+    <div class="voyage-grid">
+      <div class="voyage-text">
+        <p class="s-label">De Beyrouth à Paris</p>
+        <h2 class="s-title">Un <em>voyage</em><br>de 3 300 km</h2>
+        <div class="divider"></div>
+        <p>Depuis les rives de la Méditerranée jusqu'au cœur du Marais, chaque plat condense <strong>3 300 kilomètres</strong> de saveurs. Ce globe raconte ce trajet — de Beyrouth à la rue Ferdinand Duval.</p>
+        <p style="margin-top:.8rem"><em style="color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:1.05rem">Faites tourner le globe ↗</em></p>
+      </div>
+      <div class="globe-wrap">
+        <canvas id="gc" aria-label="Globe interactif Beyrouth-Paris"></canvas>
+        <!-- FIXED: IDs renamed gLb/gLp to avoid collision with lightbox id -->
+        <div class="g-lbl" id="gLb"><span class="gd"></span><span>Beyrouth</span></div>
+        <div class="g-lbl" id="gLp"><span class="gd"></span><span>Paris</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULES -->
+<section id="formules">
+  <div class="formules-bg"></div>
+  <div class="container" style="position:relative;z-index:2">
+    <div style="text-align:center;margin-bottom:3rem">
+      <p class="s-label">Pour partager</p>
+      <h2 class="s-title">Nos <em>formules</em> mezzés</h2>
+      <div class="divider" style="margin:1rem auto"></div>
+    </div>
+    <div class="formule-day">
+      <p class="fd-title">Formule du jour</p>
+      <div class="fd-price">25 €</div>
+      <p class="fd-desc">Plat au choix · Boisson · Baklava maison</p>
+    </div>
+    <div class="mezze-switch">
+      <button class="mzbt act" data-mz="mzs">Sans grillades</button>
+      <button class="mzbt" data-mz="mza">Avec grillades</button>
+    </div>
+    <div class="mzpanel act" id="mzs">
+      <div class="mzcard"><p class="mz-for">Pour</p><p class="mz-ppl">2 personnes</p><p class="mz-price">56 €</p><p class="mz-inc">2 froids & 3 chauds</p></div>
+      <div class="mzcard"><p class="mz-for">Pour</p><p class="mz-ppl">3 personnes</p><p class="mz-price">84 €</p><p class="mz-inc">8 froids & 4 chauds</p></div>
+      <div class="mzcard"><p class="mz-for">Pour</p><p class="mz-ppl">4 personnes</p><p class="mz-price">112 €</p><p class="mz-inc">8 froids & 6 chauds</p></div>
+      <div class="mzcard"><p class="mz-for">Pour</p><p class="mz-ppl">5 personnes</p><p class="mz-price">140 €</p><p class="mz-inc">10 froids & 8 chauds</p></div>
+    </div>
+    <div class="mzpanel" id="mza">
+      <div class="mzcard"><p class="mz-for">Pour</p><p class="mz-ppl">2 personnes</p><p class="mz-price">64 €</p><p class="mz-inc">3 froids & 2 chauds + Grillades</p></div>
+      <div class="mzcard"><p class="mz-for">Pour</p><p class="mz-ppl">3 personnes</p><p class="mz-price">96 €</p><p class="mz-inc">5 froids & 3 chauds + Grillades</p></div>
+      <div class="mzcard"><p class="mz-for">Pour</p><p class="mz-ppl">4 personnes</p><p class="mz-price">128 €</p><p class="mz-inc">6 froids & 4 chauds + Grillades</p></div>
+      <div class="mzcard"><p class="mz-for">Pour</p><p class="mz-ppl">5 personnes</p><p class="mz-price">160 €</p><p class="mz-inc">7 froids & 6 chauds + Grillades</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3rem">
+      <p class="s-label">Ce qu'en disent nos clients</p>
+      <h2 class="s-title">Avis <em>TheFork</em></h2>
+      <div class="divider" style="margin:1rem auto"></div>
+    </div>
+    <div class="avis-top">
+      <div class="avis-main">
+        <div class="avis-badge">TheFork · Avis vérifiés</div>
+        <div class="avis-star">★</div>
+        <div class="avis-num">8,9<span>/10</span></div>
+        <div class="avis-word">Exceptionnel</div>
+        <div class="avis-count">225 avis vérifiés</div>
+      </div>
+      <div class="avis-bars">
+        <div class="abar-row"><span class="abar-lbl">Plats</span><div class="abar-track"><div class="abar-fill" data-w="92"></div></div><span class="abar-val">9,2</span></div>
+        <div class="abar-row"><span class="abar-lbl">Service</span><div class="abar-track"><div class="abar-fill" data-w="93"></div></div><span class="abar-val">9,3</span></div>
+        <div class="abar-row"><span class="abar-lbl">Ambiance</span><div class="abar-track"><div class="abar-fill" data-w="80"></div></div><span class="abar-val">8,0</span></div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="rcard"><div class="rcard-top"><div class="rcard-info"><div class="ravatar">V</div><div><div class="rname">Virginie F.</div><div class="rdate">Il y a 6 mois</div></div></div><div class="rscore"><span class="rsstar">★</span><span class="rsnum">9,0</span></div></div><p class="rtext">Un repas aux mille saveurs dans un cadre sympathique et le tout servi par une personne très agréable. C'était vraiment délicieux.</p></div>
+      <div class="rcard"><div class="rcard-top"><div class="rcard-info"><div class="ravatar">M</div><div><div class="rname">Monique H.</div><div class="rdate">Il y a 6 mois</div></div></div><div class="rscore"><span class="rsstar">★</span><span class="rsnum">9,0</span></div></div><p class="rtext">Très bien, très agréable accueil et bon rapport qualité prix.</p></div>
+      <div class="rcard"><div class="rcard-top"><div class="rcard-info"><div class="ravatar">O</div><div><div class="rname">Oztas C.</div><div class="rdate">Il y a 7 mois</div></div></div><div class="rscore"><span class="rsstar">★</span><span class="rsnum">10</span></div></div><p class="rtext">Tout était parfait. Merci !</p></div>
+      <div class="rcard"><div class="rcard-top"><div class="rcard-info"><div class="ravatar">L</div><div><div class="rname">Laurent D.</div><div class="rdate">Il y a 9 mois</div></div></div><div class="rscore"><span class="rsstar">★</span><span class="rsnum">10</span></div></div><p class="rtext">Un très bon accueil. Un très bon échange. Une très bonne cuisine. Bref nous avons passé un excellent moment.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERY -->
+<div id="delivery">
+  <div class="container">
+    <div class="delivery-inner">
+      <span class="dlabel">Également disponible en livraison</span>
+      <div class="dsep"></div>
+      <a href="https://www.ubereats.com/fr/store/lescale-du-liban" target="_blank" rel="noopener noreferrer" class="dbtn dbtn-ue">🛵 <strong>Uber</strong> Eats</a>
+      <a href="https://deliveroo.fr/fr/menu/paris/saint-paul/l-escale-du-liban" target="_blank" rel="noopener noreferrer" class="dbtn dbtn-dl">🦘 <strong>Deliveroo</strong></a>
+    </div>
+  </div>
+</div>
+
+<!-- RESERVATION -->
+<section id="reservation">
+  <div class="container">
+    <div class="resa-grid">
+      <div class="resa-info">
+        <p class="s-label">Venez nous rendre visite</p>
+        <h2 class="s-title" style="margin-top:.4rem">Réserver<br>votre <em>table</em></h2>
+        <div class="divider"></div>
+        <p>Pour un déjeuner, un dîner en amoureux ou un repas de groupe — notre équipe vous accueille avec chaleur tous les jours à partir de midi.</p>
+        <div class="cblock">
+          <div class="citem"><div class="cicon">📍</div><div class="ctxt"><strong>Adresse</strong><span>1 rue Ferdinand Duval, 75004 Paris</span></div></div>
+          <div class="citem"><div class="cicon">📞</div><div class="ctxt"><strong>Téléphone</strong><a href="tel:+33142745570">01 42 74 55 70</a></div></div>
+          <div class="citem"><div class="cicon">🕐</div><div class="ctxt"><strong>Ouverture</strong><span>Tous les jours à partir de midi · Service continu</span></div></div>
+        </div>
+        <div class="hours-box">
+          <p class="hbox-title">Horaires</p>
+          <div class="hrow"><span>Lun – Ven</span><span class="ht">12h → 22h30 (continu)</span></div>
+          <div class="hrow"><span>Samedi</span><span class="ht">12h → 23h00 (continu)</span></div>
+          <div class="hrow"><span>Dimanche</span><span class="ht">12h → 22h30 (continu)</span></div>
+        </div>
+        <div class="map-box">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2625.4!2d2.3502!3d48.8554!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e671fd9b7a2a8f%3A0x3b6f0c3a4e5a1b2c!2s1%20Rue%20Ferdinand%20Duval%2C%2075004%20Paris!5e0!3m2!1sfr!2sfr!4v1700000000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Carte L'Escale du Liban"></iframe>
+        </div>
+      </div>
+      <div class="rform">
+        <form id="resaForm" action="https://formspree.io/f/xqenwzgb" method="POST">
+          <h3>Réserver une table</h3>
+          <p class="rform-sub">Confirmation par téléphone sous 24h.</p>
+          <div class="frow">
+            <div class="fgroup"><label for="prenom">Prénom</label><input type="text" id="prenom" name="prenom" placeholder="Marie" required/></div>
+            <div class="fgroup"><label for="nom">Nom</label><input type="text" id="nom" name="nom" placeholder="Dupont" required/></div>
+          </div>
+          <div class="fgroup"><label for="tel">Téléphone</label><input type="tel" id="tel" name="telephone" placeholder="06 xx xx xx xx" required/></div>
+          <div class="frow">
+            <div class="fgroup"><label for="datePick">Date</label><input type="date" id="datePick" name="date" required/></div>
+            <div class="fgroup"><label for="heure">Heure</label>
+              <select id="heure" name="heure" required>
+                <option value="">Choisir</option>
+                <optgroup label="Déjeuner"><option>12h00</option><option>12h30</option><option>13h00</option><option>13h30</option><option>14h00</option></optgroup>
+                <optgroup label="Dîner"><option>19h00</option><option>19h30</option><option>20h00</option><option>20h30</option><option>21h00</option><option>21h30</option></optgroup>
+              </select>
+            </div>
+          </div>
+          <div class="fgroup"><label for="couverts">Couverts</label>
+            <select id="couverts" name="couverts" required>
+              <option value="">Nombre de personnes</option>
+              <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8 et plus</option>
+            </select>
+          </div>
+          <div class="fgroup"><label for="msg">Message (optionnel)</label><textarea id="msg" name="message" placeholder="Allergie, occasion spéciale…"></textarea></div>
+          <input type="hidden" name="_subject" value="Nouvelle réservation — L'Escale du Liban"/>
+          <button type="submit" class="fsubmit">Envoyer ma demande →</button>
+          <p class="fnote">Ou appelez-nous : <a href="tel:+33142745570" style="color:var(--gold)">01 42 74 55 70</a></p>
+        </form>
+        <div class="fsuccess" id="fSuccess">
+          <div style="font-size:2.5rem">🌿</div>
+          <h4>Merci !</h4>
+          <p>Nous vous confirmons votre réservation très vite.<br>À bientôt au <strong style="color:var(--gold)">1 rue Ferdinand Duval</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<section id="showcase" style="padding:7rem 0 0">
+  <div class="container showcase-intro">
+    <p class="s-label" style="text-align:center">Nos signatures</p>
+    <h2 class="s-title" style="text-align:center">La <em>carte</em></h2>
+    <div class="divider" style="margin:1rem auto"></div>
+  </div>
+  <div class="h-wrap" id="hWrap">
+    <div class="h-track" id="hTrack">
+      <div class="h-card"><img src="images/l%20escal%20au%20liban_houmus.jpg" alt="Hommos" loading="lazy"/><div class="h-card-ov"><div class="h-card-cat">Hors d'œuvre froid</div><div class="h-card-name">Hommos</div><div class="h-card-desc">Purée de pois chiches onctueuse, filet d'huile d'olive</div><div class="h-card-price">7,90 €</div></div></div>
+      <div class="h-card"><img src="images/l%20escal%20au%20liban_taboule.jpg" alt="Taboulé" loading="lazy"/><div class="h-card-ov"><div class="h-card-cat">Hors d'œuvre froid</div><div class="h-card-name">Taboulé</div><div class="h-card-desc">Salade à base de persil frais, tomates, oignons & citron</div><div class="h-card-price">7,90 €</div></div></div>
+      <div class="h-card"><img src="images/l%20escal%20au%20liban_falafel.jpg" alt="Falafel" loading="lazy"/><div class="h-card-ov"><div class="h-card-cat">Hors d'œuvre chaud</div><div class="h-card-name">Falafel</div><div class="h-card-desc">À base de fèves, pois chiches & épices — 4 pièces</div><div class="h-card-price">8,50 €</div></div></div>
+      <div class="h-card"><img src="images/l%20escal%20au%20liban_kebbe.jpg" alt="Kebbé" loading="lazy"/><div class="h-card-ov"><div class="h-card-cat">Hors d'œuvre chaud</div><div class="h-card-name">Kebbé</div><div class="h-card-desc">Mélange de viandes & de blé concassé</div><div class="h-card-price">9,00 €</div></div></div>
+      <div class="h-card"><img src="images/l%20escal%20au%20liban_moutabal.jpg" alt="Moutabal" loading="lazy"/><div class="h-card-ov"><div class="h-card-cat">Hors d'œuvre froid</div><div class="h-card-name">Moutabal</div><div class="h-card-desc">Caviar d'aubergine fumée au sésame</div><div class="h-card-price">7,90 €</div></div></div>
+      <div class="h-card"><img src="images/l%20escal%20au%20liban_samboussek%20fromage.jpg" alt="Samboussek" loading="lazy"/><div class="h-card-ov"><div class="h-card-cat">Hors d'œuvre chaud</div><div class="h-card-name">Samboussek fromage</div><div class="h-card-desc">Pâte croustillante farcie au fromage & herbes</div><div class="h-card-price">8,50 €</div></div></div>
+      <div class="h-card"><img src="images/l%20escal%20au%20liban_baklawa.jpg" alt="Baklawa" loading="lazy"/><div class="h-card-ov"><div class="h-card-cat">Dessert</div><div class="h-card-name">Baklawa</div><div class="h-card-desc">Pâte feuilletée aux pistaches, fleur d'oranger</div><div class="h-card-price">7,00 €</div></div></div>
+      <div class="h-card"><img src="images/l%20escal%20au%20liban_mouhalabieh.jpg" alt="Mouhalabieh" loading="lazy"/><div class="h-card-ov"><div class="h-card-cat">Dessert</div><div class="h-card-name">Mouhalabieh</div><div class="h-card-desc">Crème au lait maison à la fleur d'oranger et pistaches</div><div class="h-card-price">7,00 €</div></div></div>
+    </div>
+  </div>
+  <div class="h-progress" id="hPips">
+    <div class="h-pip act"></div><div class="h-pip"></div><div class="h-pip"></div>
+    <div class="h-pip"></div><div class="h-pip"></div><div class="h-pip"></div>
+    <div class="h-pip"></div><div class="h-pip"></div>
+  </div>
+</section>
+
+<!-- FULL MENU -->
+<section id="menu">
+  <div class="container">
+    <div class="menu-header">
+      <p class="s-label">Menu complet</p>
+      <h2 class="s-title">Toute la <em>carte</em></h2>
+      <div class="divider" style="margin:1rem auto"></div>
+    </div>
+    <div class="mtabs" role="tablist">
+      <button class="mtab act" data-p="mfr" role="tab" aria-selected="true">Hors d'œuvres froids</button>
+      <button class="mtab" data-p="mch" role="tab" aria-selected="false">Hors d'œuvres chauds</button>
+      <button class="mtab" data-p="mpl" role="tab" aria-selected="false">Plats</button>
+      <button class="mtab" data-p="mde" role="tab" aria-selected="false">Desserts</button>
+      <button class="mtab" data-p="mbo" role="tab" aria-selected="false">Boissons</button>
+    </div>
+
+    <div class="mpanel act" id="mfr" role="tabpanel">
+      <p class="mcat">Hors d'œuvres froids</p>
+      <div class="bento">
+        <div class="bento-item wide"><img src="images/l%20escal%20au%20liban_taboule.jpg" alt="Taboulé"/><div class="bento-body"><div><div class="bento-name">Taboulé</div><div class="bento-desc">Persil frais, tomates, oignons, citron</div></div><div class="bento-price">7,90 €</div></div></div>
+        <div class="bento-item wide"><img src="images/l%20escal%20au%20liban_houmus.jpg" alt="Hommos"/><div class="bento-body"><div><div class="bento-name">Hommos</div><div class="bento-desc">Purée de pois chiches, huile d'olive</div></div><div class="bento-price">7,90 €</div></div></div>
+        <div class="bento-item"><div><div class="bento-name">Moutabal</div><div class="bento-desc">Caviar d'aubergine fumée</div></div><div class="bento-price">7,90 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Salade du moine</div><div class="bento-desc">Aubergines grillées, tomates, oignons</div></div><div class="bento-price">7,90 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Salade Fattouche</div><div class="bento-desc">Salade orientale, pain grillé</div></div><div class="bento-price">7,90 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Moujadara</div><div class="bento-desc">Riz aux lentilles, oignons caramélisés</div></div><div class="bento-price">7,90 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Feuilles de vigne</div><div class="bento-desc">Riz, tomates, persil, menthe (4 pcs)</div></div><div class="bento-price">7,90 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Moussaka</div><div class="bento-desc">Aubergines, tomates, pois chiches</div></div><div class="bento-price">7,90 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Piments farcis</div><div class="bento-desc">Farcis au fromage frais</div></div><div class="bento-price">7,90 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Chankliche</div><div class="bento-desc">Fromage de brebis séché au thym</div></div><div class="bento-price">7,90 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Arnabite</div><div class="bento-desc">Aubergines et choux-fleurs frits</div></div><div class="bento-price">7,90 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Laban concombre</div><div class="bento-desc">Yaourt frais, concombre, menthe</div></div><div class="bento-price">7,90 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Labné</div><div class="bento-desc">Fromage blanc nature ou à la menthe</div></div><div class="bento-price">7,90 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Salade d'haricots</div><div class="bento-desc">Haricots blancs, tomates, persil</div></div><div class="bento-price">7,90 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Salade de lentilles</div><div class="bento-desc">Lentilles, tomates, oignons</div></div><div class="bento-price">7,90 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Loubieh</div><div class="bento-desc">Haricots plats à la tomate</div></div><div class="bento-price">7,90 €</div></div>
+      </div>
+    </div>
+
+    <div class="mpanel" id="mch" role="tabpanel">
+      <p class="mcat">Hors d'œuvres chauds</p>
+      <p class="mcat-sub">Servis par quatre pièces</p>
+      <div class="bento">
+        <div class="bento-item wide"><img src="images/l%20escal%20au%20liban_falafel.jpg" alt="Falafel"/><div class="bento-body"><div><div class="bento-name">Falafel</div><div class="bento-desc">Fèves, pois chiches, épices</div></div><div class="bento-price">8,50 €</div></div></div>
+        <div class="bento-item wide"><img src="images/l%20escal%20au%20liban_samboussek%20viande.jpg" alt="Samboussek bœuf"/><div class="bento-body"><div><div class="bento-name">Samboussek bœuf</div><div class="bento-desc">Viande, pignons, oignons</div></div><div class="bento-price">8,50 €</div></div></div>
+        <div class="bento-item"><div><div class="bento-name">Rakakat</div><div class="bento-desc">Feuilleté au fromage & herbes</div></div><div class="bento-price">8,50 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Samboussek fromage</div><div class="bento-desc">Pâte farcie au fromage</div></div><div class="bento-price">8,50 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Fatayer</div><div class="bento-desc">Épinards, citron, pignons</div></div><div class="bento-price">8,50 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Kebbé</div><div class="bento-desc">Viandes & blé concassé</div></div><div class="bento-price">9,00 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Manakiche</div><div class="bento-desc">Galette au zaatar</div></div><div class="bento-price">8,50 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Safiha</div><div class="bento-desc">Viande, tomates, pignons</div></div><div class="bento-price">8,50 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Batata harra</div><div class="bento-desc">Pommes de terre épicées, coriandre</div></div><div class="bento-price">7,90 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Ailes de poulets</div><div class="bento-desc">Tomate, ail & coriandre (4 pcs)</div></div><div class="bento-price">9,00 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Foies de volailles</div><div class="bento-desc">Flambés à l'ail & au citron</div></div><div class="bento-price">9,00 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Makanek</div><div class="bento-desc">Saucisses flambées au citron</div></div><div class="bento-price">9,00 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Sojok</div><div class="bento-desc">Saucisses épicées flambées</div></div><div class="bento-price">9,00 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Blé concassé</div><div class="bento-desc">Sauté à la tomate</div></div><div class="bento-price">6,50 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Riz vermicelles</div><div class="bento-desc">Riz nature ou vermicelles</div></div><div class="bento-price">6,50 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Kellage fromage</div><div class="bento-desc">Pain farci fromage, tomates, menthe</div></div><div class="bento-price">9,00 €</div></div>
+      </div>
+    </div>
+
+    <div class="mpanel" id="mpl" role="tabpanel">
+      <p class="mcat">Plats</p>
+      <div class="bento" style="grid-template-columns:repeat(2,1fr)">
+        <div class="bento-item"><div><div class="bento-name">La végétarienne</div><div class="bento-desc">Taboulé, hommos, moutabal, samboussek fromage, feuilles de vigne, fatayer, falafel, loubieh</div></div><div class="bento-price">16 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Hors d'œuvre</div><div class="bento-desc">Taboulé, hommos, moutabal, moussaka, makanek, samboussek viande, aile de poulet, kebbé</div></div><div class="bento-price">16,50 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Kafta</div><div class="bento-desc">Six boulettes de bœuf grillées, hommos et fattouche</div></div><div class="bento-price">18 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Taouk</div><div class="bento-desc">Deux brochettes de poulet mariné, moutabal et fattouche</div></div><div class="bento-price">18 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Grillades mixtes</div><div class="bento-desc">Kafta & Taouk, hommos et taboulé</div></div><div class="bento-price">21 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Chawarma viande</div><div class="bento-desc">Bœuf émincé rôti à la broche, hommos et taboulé</div></div><div class="bento-price">18 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Chawarma poulet</div><div class="bento-desc">Poulet mariné rôti à la broche, moutabal et fattouche</div></div><div class="bento-price">21 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Chawarma mixte</div><div class="bento-desc">Bœuf & poulet, hommos et taboulé</div></div><div class="bento-price">21 €</div></div>
+      </div>
+      <div style="text-align:center;padding:1.5rem;background:var(--card);border:1px solid var(--border);border-radius:4px;margin-top:1rem">
+        <p style="font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem">Formule du jour</p>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--cream)">Plat + Boisson + Baklava</p>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:2.4rem;color:var(--gold);line-height:1.2">25 €</p>
+      </div>
+    </div>
+
+    <div class="mpanel" id="mde" role="tabpanel">
+      <p class="mcat">Desserts</p>
+      <div class="bento">
+        <div class="bento-item wide"><img src="images/l%20escal%20au%20liban_baklawa.jpg" alt="Baklawa"/><div class="bento-body"><div><div class="bento-name">Baklawa</div><div class="bento-desc">Pâte feuilletée, pistaches, fleur d'oranger</div></div><div class="bento-price">7 €</div></div></div>
+        <div class="bento-item wide"><img src="images/l%20escal%20au%20liban_mouhalabieh.jpg" alt="Mouhalabieh"/><div class="bento-body"><div><div class="bento-name">Mouhalabieh</div><div class="bento-desc">Crème au lait maison, pistaches</div></div><div class="bento-price">7 €</div></div></div>
+        <div class="bento-item"><div><div class="bento-name">Maamoul</div><div class="bento-desc">Semoule farcie aux noix, pistaches ou dattes</div></div><div class="bento-price">7 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Soufouf</div><div class="bento-desc">Semoule au safran</div></div><div class="bento-price">7 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Namourah</div><div class="bento-desc">Semoule à l'amande, fleur d'oranger</div></div><div class="bento-price">7 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Bourma</div><div class="bento-desc">Cheveux d'ange, pistaches, fleur d'oranger</div></div><div class="bento-price">7 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Loukkoum</div><div class="bento-desc">À la rose, sucre glace</div></div><div class="bento-price">7 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Halva</div><div class="bento-desc">Crème de sésame sucrée, pistaches</div></div><div class="bento-price">7 €</div></div>
+      </div>
+      <p class="mcat" style="margin-top:2rem">Boissons chaudes</p>
+      <div class="bento" style="grid-template-columns:repeat(4,1fr)">
+        <div class="bento-item"><div><div class="bento-name">Café</div></div><div class="bento-price">3 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Café libanais</div><div class="bento-desc">À la cardamome</div></div><div class="bento-price">4,50 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Thé à la menthe</div></div><div class="bento-price">4,50 €</div></div>
+        <div class="bento-item"><div><div class="bento-name">Café blanc</div><div class="bento-desc">Fleur d'oranger</div></div><div class="bento-price">3,50 €</div></div>
+      </div>
+    </div>
+
+    <div class="mpanel" id="mbo" role="tabpanel">
+      <div class="drinks-2">
+        <div>
+          <div class="dg"><h4>Sans alcool</h4>
+            <ul class="dlist">
+              <li><span class="dn">Citronade maison</span><span class="dp">6 €</span></li>
+              <li><span class="dn">Coca-Cola / Zéro</span><span class="dp">4,50 €</span></li>
+              <li><span class="dn">Fuze Tea / Ice Tea / 7up</span><span class="dp">4,50 €</span></li>
+              <li><span class="dn">Orangina / Schweppes</span><span class="dp">4,50 €</span></li>
+              <li><span class="dn">Jallabi — sirop de dattes</span><span class="dp">5 €</span></li>
+              <li><span class="dn">Ayran / Perrier</span><span class="dp">4,50 €</span></li>
+              <li><span class="dn">Jus d'orange / Ananas</span><span class="dp">4,50 €</span></li>
+              <li><span class="dn">Evian / St Pellegrino (50cl)</span><span class="dp">3 €</span></li>
+            </ul>
+          </div>
+          <div class="dg" style="margin-top:2rem"><h4>Alcoolisées</h4>
+            <ul class="dlist">
+              <li><span class="dn">Bière libanaise Almaza (33cl)</span><span class="dp">5,50 €</span></li>
+              <li><span class="dn">Bière libanaise Arz (33cl)</span><span class="dp">5,50 €</span></li>
+              <li><span class="dn">Heineken / 1664 (33cl)</span><span class="dp">5,50 €</span></li>
+              <li><span class="dn">Verre d'arak</span><span class="dp">9 €</span></li>
+              <li><span class="dn">Kir</span><span class="dp">8 €</span></li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="dg"><h4>Vins libanais</h4>
+            <ul class="dlist">
+              <li><span class="dn">Château Kefraya rouge (75cl)</span><span class="dp">69 €</span></li>
+              <li><span class="dn">Kefraya rouge/blanc/rosé (75cl)</span><span class="dp">34 €</span></li>
+              <li><span class="dn">Ksara rouge/blanc/rosé (75cl)</span><span class="dp">33 €</span></li>
+            </ul>
+          </div>
+          <div class="dg" style="margin-top:1.5rem"><h4>Vins français</h4>
+            <ul class="dlist">
+              <li><span class="dn">St Émilion rouge (75cl)</span><span class="dp">34 €</span></li>
+              <li><span class="dn">Chablis blanc (75cl)</span><span class="dp">35 €</span></li>
+              <li><span class="dn">Bordeaux rouge (75cl)</span><span class="dp">29 €</span></li>
+              <li><span class="dn">Sancerre blanc (75cl)</span><span class="dp">38 €</span></li>
+            </ul>
+          </div>
+          <div class="dg" style="margin-top:1.5rem"><h4>Vin en carafe</h4>
+            <ul class="dlist">
+              <li><span class="dn">14 cl</span><span class="dp">5 €</span></li>
+              <li><span class="dn">25 cl</span><span class="dp">7 €</span></li>
+              <li><span class="dn">50 cl</span><span class="dp">12 €</span></li>
+              <li><span class="dn">100 cl</span><span class="dp">22 €</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="container">
+    <div class="fgrid">
+      <div class="fbrand">
+        <div class="flogo">L'<em>Escale</em> du Liban</div>
+        <div class="ftagline">Un voyage au Liban en plein cœur de Paris</div>
+        <p>Depuis plus de vingt-cinq ans, notre restaurant perpétue les traditions culinaires libanaises avec authenticité et générosité.</p>
+      </div>
+      <div>
+        <p class="fhead">Navigation</p>
+        <ul class="flinks">
+          <li><a href="#signature">Notre histoire</a></li>
+          <li><a href="#showcase">La carte</a></li>
+          <li><a href="#formules">Formules mezzés</a></li>
+          <li><a href="#reviews">Avis clients</a></li>
+          <li><a href="#reservation">Réserver</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="fhead">Nous trouver</p>
+        <ul class="flinks">
+          <li>1 rue Ferdinand Duval</li>
+          <li>75004 Paris — Le Marais</li>
+          <li style="margin-top:.5rem"><a href="tel:+33142745570">01 42 74 55 70</a></li>
+          <li style="margin-top:.8rem;font-size:.8rem;color:var(--cream)">Ouvert 7j/7 à partir de midi<br><span style="color:var(--muted)">Service continu</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>© 2025 L'Escale du Liban — Tous droits réservés</span>
+      <span style="font-family:'Cormorant Garamond',serif;font-style:italic;color:rgba(196,149,106,.35);font-size:1.3rem">ε</span>
+    </div>
+  </div>
+</footer>
+
+<!-- BACK TOP + MOBILE CALL -->
+<button class="bktop" id="bkTop" aria-label="Retour en haut">↑</button>
+<a href="tel:+33142745570" class="mob-call">📞 01 42 74 55 70</a>
+
+<!-- LIGHTBOX -->
+<div class="lb-overlay" id="lbOverlay" role="dialog" aria-modal="true" aria-label="Visionneuse d'image">
+  <button class="lb-close" id="lbClose" aria-label="Fermer">✕</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Image précédente">←</button>
+  <img class="lb-img" id="lbImg" src="" alt=""/>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Image suivante">→</button>
+  <div class="lb-cap" id="lbCap"></div>
+  <div class="lb-cnt" id="lbCnt"></div>
+</div>
+<script>
+/* ═══════════════════════════════
+   REDUCED MOTION CHECK
+═══════════════════════════════ */
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ═══════════════════════════════
+   CURSOR
+═══════════════════════════════ */
+const curDot  = document.getElementById('curDot');
+const curRing = document.getElementById('curRing');
+if (curDot && curRing) {
+  window.addEventListener('mousemove', e => {
+    gsap.to(curDot,  { x: e.clientX, y: e.clientY, duration: 0 });
+    gsap.to(curRing, { x: e.clientX, y: e.clientY, duration: prefersReduced ? 0 : 0.18, ease: 'power2.out' });
+  });
+}
+
+/* ═══════════════════════════════
+   SCROLL PROGRESS BAR
+═══════════════════════════════ */
+const spBar = document.getElementById('sp');
+window.addEventListener('scroll', () => {
+  const pct = (scrollY / (document.body.scrollHeight - innerHeight)) * 100;
+  spBar.style.width = Math.min(pct, 100) + '%';
+}, { passive: true });
+
+/* ═══════════════════════════════
+   LOADER
+═══════════════════════════════ */
+gsap.registerPlugin(ScrollTrigger);
+
+if (prefersReduced) {
+  document.getElementById('loader').style.display = 'none';
+  initHero();
+} else {
+  gsap.timeline()
+    .to('#loaderLogo', { opacity: 1, y: 0, duration: .8, ease: 'power3.out' })
+    .to('#loaderBar',  { width: '100%', duration: 1.2, ease: 'power2.inOut' }, '-=0.3')
+    .to('#loader', { opacity: 0, duration: .6, ease: 'power2.in',
+        onComplete() { document.getElementById('loader').style.display = 'none'; initHero(); }
+    }, '+=0.2');
+}
+
+/* ═══════════════════════════════
+   HERO — char split (FIXED: proper DOM traversal, preserves <em> tags)
+═══════════════════════════════ */
+function splitChars(el) {
+  const chars = [];
+  function walk(node) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      const frag = document.createDocumentFragment();
+      Array.from(node.textContent).forEach(c => {
+        if (c === ' ' || c === '\n') {
+          frag.appendChild(document.createTextNode(c));
+        } else {
+          const s = document.createElement('span');
+          s.className = 'char';
+          s.textContent = c;
+          frag.appendChild(s);
+          chars.push(s);
+        }
+      });
+      node.parentNode.replaceChild(frag, node);
+    } else if (node.nodeType === Node.ELEMENT_NODE) {
+      Array.from(node.childNodes).forEach(walk);
+    }
+  }
+  document.querySelectorAll('#heroTitle .word').forEach(walk);
+  return chars;
+}
+
+function initHero() {
+  const chars = splitChars(document.getElementById('heroTitle'));
+
+  if (prefersReduced) {
+    chars.forEach(c => { c.style.transform = 'none'; c.style.opacity = '1'; });
+    document.querySelectorAll('.hero-label,.hero-sub,.hero-open,.hero-btns,.hero-scroll-cue').forEach(el => {
+      el.style.opacity = '1'; el.style.transform = 'none';
+    });
+    return;
+  }
+
+  gsap.timeline({ defaults: { ease: 'power3.out' } })
+    .to('.hero-label',     { opacity: 1, y: 0, duration: .7 })
+    .to(chars,             { y: 0, opacity: 1, duration: .055, stagger: .028 }, '-=0.3')
+    .to('.hero-sub',       { opacity: 1, y: 0, duration: .6 }, '-=0.1')
+    .to('.hero-open',      { opacity: 1, duration: .5 }, '-=0.3')
+    .to('.hero-btns',      { opacity: 1, duration: .6 }, '-=0.2')
+    .to('.hero-scroll-cue',{ opacity: 1, duration: .5 });
+
+  gsap.to('#heroBg', {
+    yPercent: 25, ease: 'none',
+    scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }
+  });
+}
+
+/* ═══════════════════════════════
+   NAV — scroll state + active links
+═══════════════════════════════ */
+const navEl = document.getElementById('nav');
+const bkTop = document.getElementById('bkTop');
+
+window.addEventListener('scroll', () => {
+  navEl.classList.toggle('scrolled', scrollY > 60);
+  bkTop.classList.toggle('vis', scrollY > 400);
+}, { passive: true });
+
+bkTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// Active nav link via IntersectionObserver
+const navSections = document.querySelectorAll('#signature,#showcase,#menu,#formules,#reviews,#reservation');
+const navLinks = document.querySelectorAll('.nav-links a:not(.nav-cta)');
+const navIO = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+    }
+  });
+}, { rootMargin: '-25% 0px -65% 0px' });
+navSections.forEach(s => navIO.observe(s));
+
+/* ═══════════════════════════════
+   BURGER / MOBILE NAV
+═══════════════════════════════ */
+const burger = document.getElementById('burger');
+const mobNav = document.getElementById('mobNav');
+
+function closeMobNav() {
+  burger.classList.remove('open');
+  mobNav.classList.remove('open');
+  document.body.style.overflow = '';
+}
+burger.addEventListener('click', () => {
+  const isOpen = mobNav.classList.toggle('open');
+  burger.classList.toggle('open', isOpen);
+  document.body.style.overflow = isOpen ? 'hidden' : '';
+});
+mobNav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobNav));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMobNav(); });
+
+/* ── SIGNATURE parallax + reveals ── */
+if (!prefersReduced) {
+  gsap.to('#sigMainImg', {
+    yPercent: 14, ease: 'none',
+    scrollTrigger: { trigger: '#signature', start: 'top bottom', end: 'bottom top', scrub: true }
+  });
+}
+sr('#sigLabel',  { tr: '#signature' });
+sr('#sigTitle',  { tr: '#signature', y: 20, d: .9 });
+gsap.fromTo('.sig-text-p, .sig-thumb, .sig-stats',
+  { opacity: 0, y: 24 },
+  { opacity: 1, y: 0, stagger: .12, duration: .7, ease: 'power2.out',
+    scrollTrigger: { trigger: '.sig-text', start: 'top 80%' }
+  }
+);
+gsap.fromTo('.sig-accent',
+  { opacity: 0, x: 20 },
+  { opacity: 1, x: 0, duration: .9, ease: 'power2.out',
+    scrollTrigger: { trigger: '#signature', start: 'top 60%' }
+  }
+);
+
+/* ═══════════════════════════════
+   STATS — counter animation
+═══════════════════════════════ */
+document.querySelectorAll('.sig-stat-n').forEach(el => {
+  const target  = parseFloat(el.dataset.count);
+  const suffix  = el.dataset.suffix || '';
+  const isFloat = !Number.isInteger(target);
+  const obj = { v: 0 };
+  gsap.to(obj, {
+    v: target, duration: 1.8, ease: 'power2.out',
+    scrollTrigger: { trigger: '.sig-stats', start: 'top 85%', once: true },
+    onUpdate() { el.textContent = (isFloat ? obj.v.toFixed(1) : Math.round(obj.v)) + suffix; }
+  });
+});
+
+/* ═══════════════════════════════
+   SCROLL REVEALS
+═══════════════════════════════ */
+function sr(sel, opts = {}) {
+  const els = gsap.utils.toArray(sel);
+  if (!els.length) return;
+  gsap.fromTo(els,
+    { opacity: 0, y: opts.y ?? 30 },
+    { opacity: 1, y: 0,
+      duration: opts.d ?? 0.75,
+      stagger:  opts.st ?? 0.08,
+      ease:     opts.e ?? 'power2.out',
+      scrollTrigger: {
+        trigger: opts.tr ?? els[0],
+        start: 'top 88%',
+        toggleActions: 'play none none none'
+      }
+    }
+  );
+}
+sr('.s-label');
+sr('.s-title');
+sr('.voyage-text > *',  { st: .1 });
+sr('.mzcard',           { st: .09, tr: '#formules' });
+sr('.rcard',            { st: .1,  tr: '#reviews' });
+sr('.citem',            { st: .12 });
+sr('.h-card',           { st: .06, tr: '#showcase' });
+
+/* ═══════════════════════════════
+   MENU TABS
+═══════════════════════════════ */
+function animateBento() {
+  gsap.fromTo('.mpanel.act .bento-item',
+    { opacity: 0, y: 14 },
+    { opacity: 1, y: 0, stagger: .03, duration: .38, ease: 'power2.out' }
+  );
+}
+animateBento();
+
+document.querySelectorAll('.mtab').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.mtab').forEach(b => { b.classList.remove('act'); b.setAttribute('aria-selected','false'); });
+  document.querySelectorAll('.mpanel').forEach(p => p.classList.remove('act'));
+  btn.classList.add('act'); btn.setAttribute('aria-selected','true');
+  document.getElementById(btn.dataset.p).classList.add('act');
+  setTimeout(animateBento, 30);
+}));
+
+document.querySelectorAll('.mzbt').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.mzbt').forEach(b => b.classList.remove('act'));
+  document.querySelectorAll('.mzpanel').forEach(p => p.classList.remove('act'));
+  btn.classList.add('act');
+  document.getElementById(btn.dataset.mz).classList.add('act');
+}));
+
+/* ═══════════════════════════════
+   AUTO-CAROUSEL — défilement automatique
+═══════════════════════════════ */
+const hTrack = document.getElementById('hTrack');
+const hWrap  = document.getElementById('hWrap');
+const pips   = document.querySelectorAll('.h-pip');
+
+(function initCarousel(){
+  if(!hTrack || !hWrap) return;
+  const cards = Array.from(hTrack.querySelectorAll('.h-card'));
+  const n = cards.length;
+  let idx = 0, timer = null;
+
+  function goTo(i){
+    idx = ((i % n) + n) % n;
+    const cardW = cards[0].offsetWidth + 2;   /* card + gap */
+    gsap.to(hTrack,{ x: -(idx * cardW), duration: 0.95, ease:'power2.inOut' });
+    pips.forEach((p,j) => p.classList.toggle('act', j === idx));
+  }
+
+  function startAuto(){ timer = setInterval(()=> goTo(idx+1), 3200); }
+  function stopAuto(){  clearInterval(timer); }
+
+  startAuto();
+
+  /* Pause au survol, reprendre à la sortie */
+  hWrap.addEventListener('mouseenter', stopAuto);
+  hWrap.addEventListener('mouseleave', startAuto);
+
+  /* Glisser (touch/pointer) */
+  let ptrX = 0, ptrDown = false;
+  hWrap.addEventListener('pointerdown', e=>{ ptrDown=true; ptrX=e.clientX; stopAuto(); });
+  hWrap.addEventListener('pointermove', e=>{ if(!ptrDown) return; });
+  hWrap.addEventListener('pointerup',   e=>{
+    if(!ptrDown) return; ptrDown=false;
+    const dx = e.clientX - ptrX;
+    if(Math.abs(dx) > 40) goTo(idx + (dx < 0 ? 1 : -1));
+    startAuto();
+  });
+  hWrap.addEventListener('pointerleave', e=>{ ptrDown=false; startAuto(); });
+
+  /* Clic sur dots */
+  pips.forEach((p,i) => p.addEventListener('click', ()=>{ stopAuto(); goTo(i); startAuto(); }));
+})();
+
+/* ═══════════════════════════════
+   AVIS BARS
+═══════════════════════════════ */
+document.querySelectorAll('.abar-fill').forEach(bar => {
+  gsap.fromTo(bar, { width: '0%' }, {
+    width: bar.dataset.w + '%',
+    duration: 1.4, ease: 'power2.out',
+    scrollTrigger: { trigger: bar, start: 'top 85%', once: true }
+  });
+});
+
+/* ═══════════════════════════════
+   FORM
+═══════════════════════════════ */
+document.getElementById('datePick').min = new Date().toISOString().split('T')[0];
+const form = document.getElementById('resaForm');
+form.addEventListener('submit', e => {
+  e.preventDefault(); /* on gère l'envoi manuellement */
+
+  /* Récupération des champs */
+  const prenom   = document.getElementById('prenom').value.trim();
+  const nom      = document.getElementById('nom').value.trim();
+  const tel      = document.getElementById('tel').value.trim();
+  const date     = document.getElementById('datePick').value;
+  const heure    = document.getElementById('heure').value;
+  const couverts = document.getElementById('couverts').value;
+  const msg      = document.getElementById('msg').value.trim();
+
+  /* Formatage de la date en français */
+  const dateF = date ? new Date(date + 'T12:00:00').toLocaleDateString('fr-FR',
+    {weekday:'long', day:'numeric', month:'long', year:'numeric'}) : '';
+
+  /* Construction du message WhatsApp */
+  let text = `🍽️ *Nouvelle réservation — L'Escale du Liban*\n\n`;
+  text += `👤 ${prenom} ${nom}\n`;
+  text += `📞 ${tel}\n`;
+  text += `📅 ${dateF}\n`;
+  text += `🕐 ${heure}\n`;
+  text += `👥 ${couverts} couvert${parseInt(couverts)>1?'s':''}\n`;
+  if(msg) text += `\n💬 ${msg}`;
+
+  /* Envoi à Formspree */
+  const data = new FormData(form);
+  fetch('https://formspree.io/f/xqenwzgb', { method:'POST', body:data, headers:{'Accept':'application/json'} })
+    .catch(() => {}); /* silencieux si offline */
+
+  /* Message de confirmation visuel */
+  gsap.to(form, { opacity: 0, y: -10, duration: .3, onComplete() {
+    form.style.display = 'none';
+    const s = document.getElementById('fSuccess');
+    s.style.display = 'block';
+    gsap.fromTo(s, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .4 });
+  }});
+});
+
+/* ═══════════════════════════════
+   THREE.JS GLOBE — texture + dynamic labels
+═══════════════════════════════ */
+;(function() {
+  function initGlobe() {
+    try {
+      if (typeof THREE === 'undefined') { console.warn('THREE manquant'); return; }
+      const canvas = document.getElementById('gc');
+      if (!canvas) return;
+      const wrap   = canvas.parentElement;
+      const lblB   = document.getElementById('gLb');
+      const lblP   = document.getElementById('gLp');
+
+      let W = wrap.clientWidth  || 560;
+      let H = wrap.clientHeight || 500;
+
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true });
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      renderer.setSize(W, H);
+      renderer.setClearColor(0x000000, 0);
+
+      const scene = new THREE.Scene();
+      const cam   = new THREE.PerspectiveCamera(38, W/H, 0.1, 100);
+      cam.position.z = 2.45;
+
+      const world = new THREE.Group();
+      scene.add(world);
+
+      /* ── Lumières (pour dots, anneaux, arc — la Terre a son propre shader) ── */
+      scene.add(new THREE.AmbientLight(0x8899cc, 0.5));
+      const sun = new THREE.DirectionalLight(0xddeeff, 1.2);
+      sun.position.set(5, 3, 5); scene.add(sun);
+
+      /* ── Terre — couleurs inversées : océans dorés, terres marine ── */
+      const eUni = {
+        tMap:     { value: null },
+        hasMap:   { value: 0.0 },
+        lightDir: { value: new THREE.Vector3(5,3,5).normalize() }
+      };
+      const eVS = [
+        'varying vec2 vUv; varying vec3 vNorm;',
+        'void main(){',
+        '  vUv=uv;',
+        '  vNorm=normalize(normalMatrix*normal);',
+        '  gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);',
+        '}'
+      ].join('\n');
+      const eFS = [
+        'uniform sampler2D tMap; uniform float hasMap; uniform vec3 lightDir;',
+        'varying vec2 vUv; varying vec3 vNorm;',
+        'void main(){',
+        '  float lum=0.0;',
+        '  if(hasMap>0.5){ vec3 t=texture2D(tMap,vUv).rgb; lum=dot(t,vec3(0.299,0.587,0.114)); }',
+        '  vec3 ocean=vec3(0.04,0.10,0.36);',                     /* bleu foncé */
+        '  vec3 land =vec3(0.48,0.48,0.48);',                     /* gris */
+        '  vec3 col=mix(ocean,land,smoothstep(0.20,0.55,lum));',  /* lum direct, pas d inversion */
+        '  float diff=max(dot(vNorm,lightDir),0.0);',
+        '  col*=0.28+(1.0-0.28)*diff;',
+        '  vec3 halfV=normalize(lightDir+vec3(0.0,0.0,1.0));',
+        '  float spec=pow(max(dot(vNorm,halfV),0.0),42.0);',
+        '  col+=vec3(0.3,0.5,0.9)*spec*(1.0-smoothstep(0.20,0.55,lum))*0.30;', /* reflet bleu sur eau */
+        '  gl_FragColor=vec4(col,1.0);',
+        '}'
+      ].join('\n');
+      const earthMat = new THREE.ShaderMaterial({
+        uniforms: eUni, vertexShader: eVS, fragmentShader: eFS
+      });
+      world.add(new THREE.Mesh(new THREE.SphereGeometry(1,72,72), earthMat));
+
+      new THREE.TextureLoader().load(
+        'https://unpkg.com/three-globe@2.31.2/example/img/earth-dark.jpg',
+        function(tex){
+          tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+          eUni.tMap.value   = tex;
+          eUni.hasMap.value = 1.0;
+        }
+      );
+
+      /* grille subtile */
+      world.add(new THREE.Mesh(
+        new THREE.SphereGeometry(1.002,36,18),
+        new THREE.MeshBasicMaterial({color:0x4477bb,wireframe:true,transparent:true,opacity:.04})
+      ));
+
+      /* ── Atmosphère ── */
+      const vS  = `varying vec3 vN;void main(){vN=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+      const aFS = `varying vec3 vN;void main(){float f=1.-dot(vN,vec3(0,0,1));float i=pow(clamp(f,0.,1.),2.2);gl_FragColor=vec4(0.22,0.45,1.0,i*0.38);}`;
+      scene.add(new THREE.Mesh(
+        new THREE.SphereGeometry(1.18,48,48),
+        new THREE.ShaderMaterial({vertexShader:vS,fragmentShader:aFS,transparent:true,side:THREE.BackSide,depthWrite:false})
+      ));
+
+      /* ── Étoiles ── */
+      const sp = new Float32Array(500*3);
+      for(let i=0;i<sp.length;i++) sp[i]=(Math.random()-.5)*18;
+      const sg = new THREE.BufferGeometry();
+      sg.setAttribute('position', new THREE.BufferAttribute(sp,3));
+      scene.add(new THREE.Points(sg, new THREE.PointsMaterial({color:0x99bbdd,size:.018,transparent:true,opacity:.55})));
+
+      /* ── Helpers géographiques ── */
+      function g2v(lat,lng,r){
+        const phi=(90-lat)*Math.PI/180, th=(lng+180)*Math.PI/180;
+        return new THREE.Vector3(
+          -r*Math.sin(phi)*Math.cos(th),
+           r*Math.cos(phi),
+           r*Math.sin(phi)*Math.sin(th)
+        );
+      }
+      /* orient globe so Paris & Beirut face the camera at start */
+      world.rotation.y = -0.45;
+
+      /* ── Frontières des pays (TopoJSON) ── */
+      if(typeof topojson !== 'undefined'){
+        fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')
+          .then(r => r.json())
+          .then(topo => {
+            const borderMat = new THREE.LineBasicMaterial({color:0x6688bb,transparent:true,opacity:.5,depthWrite:false});
+            const coastMat  = new THREE.LineBasicMaterial({color:0x8eaacc,transparent:true,opacity:.7,depthWrite:false});
+
+            function drawMesh(mesh, mat){
+              mesh.coordinates.forEach(line => {
+                const pts = line.map(([lng,lat]) => g2v(lat,lng,1.003));
+                const geo = new THREE.BufferGeometry().setFromPoints(pts);
+                world.add(new THREE.Line(geo, mat));
+              });
+            }
+
+            /* frontières entre pays */
+            drawMesh(topojson.mesh(topo, topo.objects.countries, (a,b) => a !== b), borderMat);
+            /* côtes (séparation pays/océan) */
+            drawMesh(topojson.mesh(topo, topo.objects.countries, (a,b) => a === b), coastMat);
+          })
+          .catch(e => console.warn('Borders fetch failed:', e));
+      }
+
+      const bPos = g2v(33.89, 35.50, 1.012);  /* Beyrouth */
+      const pPos = g2v(48.86,  2.35, 1.012);  /* Paris    */
+
+      /* ── Points dorés ── */
+      const dotG = new THREE.SphereGeometry(.016,10,10);
+      const dotM = new THREE.MeshBasicMaterial({color:0xffd080});
+      [bPos,pPos].forEach(p=>{
+        const d = new THREE.Mesh(dotG, dotM.clone());
+        d.position.copy(p); world.add(d);
+      });
+
+      /* ── Anneaux pulsants ── */
+      const rings = [];
+      function addRing(pos){
+        const r = new THREE.Mesh(
+          new THREE.RingGeometry(.02,.034,32),
+          new THREE.MeshBasicMaterial({color:0xffd080,transparent:true,opacity:.75,side:THREE.DoubleSide})
+        );
+        r.position.copy(pos);
+        r.lookAt(new THREE.Vector3());
+        world.add(r);
+        rings.push(r);
+        gsap.to(r.material,{opacity:0,duration:1.3,repeat:-1,yoyo:true,ease:'sine.inOut'});
+        gsap.to(r.scale,   {x:2.4,y:2.4,z:2.4,duration:1.3,repeat:-1,yoyo:true,ease:'sine.inOut'});
+      }
+      addRing(bPos); addRing(pPos);
+
+      /* ── Arc Beyrouth → Paris ── */
+      const mid   = new THREE.Vector3().addVectors(bPos,pPos).multiplyScalar(.5).normalize().multiplyScalar(1.85);
+      const curve = new THREE.QuadraticBezierCurve3(bPos,mid,pPos);
+      const aGeo  = new THREE.BufferGeometry().setFromPoints(curve.getPoints(120));
+      const arcMat  = new THREE.LineBasicMaterial({color:0xaaddff,transparent:true,opacity:0});
+      const glowMat = new THREE.LineBasicMaterial({color:0x5599ff,transparent:true,opacity:0});
+      world.add(new THREE.Line(aGeo, arcMat));
+      world.add(new THREE.Line(aGeo.clone(), glowMat));
+      const pulse = new THREE.Mesh(
+        new THREE.SphereGeometry(.013,8,8),
+        new THREE.MeshBasicMaterial({color:0xffd080,transparent:true,opacity:0})
+      );
+      world.add(pulse);
+
+      let arcRunning = false;
+      function animArc(){
+        if(arcRunning) return;
+        arcRunning = true;
+        const p = {t:0};
+        gsap.to(arcMat,  {opacity:1,  duration:.6});
+        gsap.to(glowMat, {opacity:.35,duration:.6});
+        gsap.to(pulse.material,{opacity:1,duration:.4,delay:.5});
+        gsap.to(p,{t:1,duration:3,ease:'power1.inOut',
+          onUpdate(){ pulse.position.copy(curve.getPoint(p.t)); },
+          onComplete(){
+            arcRunning = false;
+            gsap.to([arcMat,glowMat,pulse.material],{opacity:0,duration:.8,
+              onComplete(){ setTimeout(animArc,2000); }
+            });
+          }
+        });
+      }
+      /* Démarrer l'arc après un délai, sans dépendre du scroll */
+      setTimeout(animArc, 1400);
+
+      /* ── Labels dynamiques (projection 3D→2D) ── */
+      const _v3  = new THREE.Vector3();
+      const _ndc = new THREE.Vector3();
+      function updateLabel(el, worldPos){
+        /* position monde → NDC */
+        _v3.copy(worldPos).applyMatrix4(world.matrixWorld);
+        _ndc.copy(_v3).project(cam);
+        /* si derrière la caméra → masquer */
+        const behind = _ndc.z > 1;
+        el.style.display = behind ? 'none' : 'flex';
+        if(!behind){
+          const x = (_ndc.x * .5 + .5) * W;
+          const y = (-.5*_ndc.y + .5) * H;
+          el.style.left = x+'px';
+          el.style.top  = y+'px';
+        }
+      }
+
+      /* ── Drag + inertie ── */
+      const autoSpd = {v:.0012};
+      let drag=false, px=0, py=0, vx=0, vy=0;
+      canvas.addEventListener('pointerdown', e=>{
+        drag=true; px=e.clientX; py=e.clientY; vx=0; vy=0;
+        canvas.setPointerCapture(e.pointerId);
+        gsap.to(autoSpd,{v:0,duration:.2});
+      });
+      canvas.addEventListener('pointermove', e=>{
+        if(!drag) return;
+        vx = (e.clientX-px)*.007;
+        vy = (e.clientY-py)*.004;
+        world.rotation.y += vx;
+        world.rotation.x  = Math.max(-.7,Math.min(.7,world.rotation.x+vy));
+        px=e.clientX; py=e.clientY;
+      });
+      canvas.addEventListener('pointerup', ()=>{
+        if(!drag) return; drag=false;
+        gsap.to(world.rotation,{y:`+=${vx*12}`,duration:1.6,ease:'power3.out'});
+        gsap.to(autoSpd,{v:.0012,duration:2.5,delay:1.8});
+      });
+      canvas.addEventListener('pointerleave',()=>{
+        if(drag){ drag=false; gsap.to(autoSpd,{v:.0012,duration:2}); }
+      });
+
+      /* ── Render loop ── */
+      (function tick(){
+        requestAnimationFrame(tick);
+        if(!drag) world.rotation.y += autoSpd.v;
+        world.updateMatrixWorld();
+        updateLabel(lblB, bPos);
+        updateLabel(lblP, pPos);
+        renderer.render(scene,cam);
+      })();
+
+      /* ── Resize ── */
+      new ResizeObserver(()=>{
+        W = wrap.clientWidth; H = wrap.clientHeight;
+        renderer.setSize(W,H);
+        cam.aspect = W/H; cam.updateProjectionMatrix();
+      }).observe(wrap);
+
+    } catch(e){ console.error('Globe error:',e); }
+  }
+
+  if(document.readyState==='complete'){ setTimeout(initGlobe,80); }
+  else{ window.addEventListener('load',()=>setTimeout(initGlobe,80)); }
+})();
+
+/* ═══════════════════════════════
+   LIGHTBOX — GSAP animated (FIXED: correct element ID)
+═══════════════════════════════ */
+const lbOverlay = document.getElementById('lbOverlay');
+const lbImg     = document.getElementById('lbImg');
+const lbCap     = document.getElementById('lbCap');
+const lbCnt     = document.getElementById('lbCnt');
+let lbData = [], lbIdx = 0;
+
+function lbShow() {
+  const d = lbData[lbIdx];
+  lbImg.src = d.src; lbImg.alt = d.cap;
+  lbCap.textContent = d.cap;
+  lbCnt.textContent = (lbIdx+1) + ' / ' + lbData.length;
+}
+
+function lbOpen(data, i) {
+  lbData = data; lbIdx = i; lbShow();
+  gsap.set(lbOverlay, { display:'flex' });
+  gsap.fromTo(lbOverlay, { opacity:0 }, { opacity:1, duration:.28, ease:'power2.out' });
+  gsap.fromTo(lbImg, { scale:.94 }, { scale:1, duration:.32, ease:'power2.out' });
+  document.body.style.overflow = 'hidden';
+}
+
+function lbClose() {
+  gsap.to(lbOverlay, { opacity:0, duration:.2, ease:'power2.in',
+    onComplete() { gsap.set(lbOverlay, { display:'none' }); document.body.style.overflow = ''; }
+  });
+  gsap.to(lbImg, { scale:.95, duration:.2, ease:'power2.in' });
+}
+
+function lbStep(dir) {
+  lbIdx = (lbIdx + dir + lbData.length) % lbData.length;
+  gsap.fromTo(lbImg, { opacity:0, x: dir*30 }, { opacity:1, x:0, duration:.22, ease:'power2.out',
+    onStart() { lbShow(); }
+  });
+}
+
+document.getElementById('lbClose').onclick = lbClose;
+document.getElementById('lbPrev').onclick  = () => lbStep(-1);
+document.getElementById('lbNext').onclick  = () => lbStep(1);
+lbOverlay.addEventListener('click', e => { if (e.target === lbOverlay) lbClose(); });
+document.addEventListener('keydown', e => {
+  if (!lbOverlay.classList.contains('open') && lbOverlay.style.display !== 'flex') return;
+  if (e.key === 'Escape')     lbClose();
+  if (e.key === 'ArrowLeft')  lbStep(-1);
+  if (e.key === 'ArrowRight') lbStep(1);
+});
+
+// Attach to h-cards: double-click to open lightbox
+const hCards = Array.from(document.querySelectorAll('.h-card'));
+const hData  = hCards.map(c => ({ src: c.querySelector('img').src, cap: c.querySelector('.h-card-name').textContent }));
+hCards.forEach((c, i) => {
+  c.style.cursor = 'zoom-in';
+  c.addEventListener('dblclick', () => lbOpen(hData, i));
+});
+</script>
+</body>
+</html>
